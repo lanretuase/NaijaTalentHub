@@ -1,0 +1,454 @@
+{% extends "base.html" %}
+
+{% block title %}CV Builder - NaijaTalentHub{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-alt text-naija-green me-2"></i>Nigerian CV Builder
+                    </h5>
+                    <small class="text-muted">Create ATS-compliant CVs optimized for Nigerian employers</small>
+                </div>
+                <div class="card-body">
+                    <!-- CV Builder Form -->
+                    <form id="cvBuilderForm">
+                        <div class="row">
+                            <!-- Left Column - Form -->
+                            <div class="col-lg-6">
+                                <!-- Personal Information -->
+                                <div class="mb-4">
+                                    <h6 class="text-naija-green mb-3">
+                                        <i class="fas fa-user me-2"></i>Personal Information
+                                    </h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Full Name</label>
+                                            <input type="text" class="form-control" id="full_name" value="{{ current_user.first_name }} {{ current_user.last_name }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Professional Title</label>
+                                            <input type="text" class="form-control" id="professional_title" placeholder="e.g. Software Developer">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="email" value="{{ current_user.email }}" readonly>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Phone</label>
+                                            <input type="tel" class="form-control" id="phone" value="{{ current_user.phone or '' }}">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Location</label>
+                                            <input type="text" class="form-control" id="location" value="{{ current_user.location or '' }}">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">LinkedIn URL</label>
+                                            <input type="url" class="form-control" id="linkedin_url" placeholder="https://linkedin.com/in/yourname">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Nigerian Context -->
+                                <div class="mb-4">
+                                    <h6 class="text-naija-green mb-3">
+                                        <i class="fas fa-flag me-2"></i>Nigerian Context
+                                    </h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">NYSC Status</label>
+                                            <select class="form-select" id="nysc_status">
+                                                <option value="">Select status</option>
+                                                <option value="Completed">Completed</option>
+                                                <option value="In Progress">In Progress</option>
+                                                <option value="Exempted">Exempted</option>
+                                                <option value="Not Applicable">Not Applicable</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">State of Origin</label>
+                                            <select class="form-select" id="state_of_origin">
+                                                <option value="">Select state</option>
+                                                <option value="Lagos">Lagos</option>
+                                                <option value="Ogun">Ogun</option>
+                                                <option value="Oyo">Oyo</option>
+                                                <option value="Kano">Kano</option>
+                                                <option value="Kaduna">Kaduna</option>
+                                                <option value="Rivers">Rivers</option>
+                                                <option value="FCT">FCT Abuja</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Languages</label>
+                                        <input type="text" class="form-control" id="languages" placeholder="e.g. English (Native), Yoruba (Fluent), Hausa (Basic)">
+                                    </div>
+                                </div>
+
+                                <!-- Professional Summary -->
+                                <div class="mb-4">
+                                    <h6 class="text-naija-green mb-3">
+                                        <i class="fas fa-briefcase me-2"></i>Professional Summary
+                                    </h6>
+                                    <div class="mb-3">
+                                        <label class="form-label">Years of Experience</label>
+                                        <select class="form-select" id="years_experience">
+                                            <option value="0">Fresh Graduate</option>
+                                            <option value="1">1 year</option>
+                                            <option value="2">2 years</option>
+                                            <option value="3">3 years</option>
+                                            <option value="4">4 years</option>
+                                            <option value="5">5+ years</option>
+                                            <option value="10">10+ years</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Career Objective</label>
+                                        <textarea class="form-control" id="career_objective" rows="4" placeholder="Brief description of your career goals and what you bring to Nigerian organizations..."></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Skills -->
+                                <div class="mb-4">
+                                    <h6 class="text-naija-green mb-3">
+                                        <i class="fas fa-cogs me-2"></i>Skills
+                                    </h6>
+                                    <div class="mb-3">
+                                        <label class="form-label">Technical Skills</label>
+                                        <input type="text" class="form-control" id="technical_skills" placeholder="e.g. Python, JavaScript, SQL, Project Management">
+                                        <small class="text-muted">Separate skills with commas</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Soft Skills</label>
+                                        <input type="text" class="form-control" id="soft_skills" placeholder="e.g. Leadership, Communication, Problem Solving">
+                                        <small class="text-muted">Separate skills with commas</small>
+                                    </div>
+                                </div>
+
+                                <!-- Target Industry -->
+                                <div class="mb-4">
+                                    <h6 class="text-naija-green mb-3">
+                                        <i class="fas fa-industry me-2"></i>Target Industry
+                                    </h6>
+                                    <select class="form-select" id="target_industry">
+                                        <option value="">Select industry</option>
+                                        <option value="Technology">Technology</option>
+                                        <option value="Banking & Finance">Banking & Finance</option>
+                                        <option value="Oil & Gas">Oil & Gas</option>
+                                        <option value="Telecommunications">Telecommunications</option>
+                                        <option value="Healthcare">Healthcare</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Manufacturing">Manufacturing</option>
+                                        <option value="Government">Government</option>
+                                    </select>
+                                </div>
+
+                                <!-- Generate Button -->
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-naija-primary btn-lg">
+                                        <i class="fas fa-magic me-2"></i>Generate Nigerian CV
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right Column - Preview -->
+                            <div class="col-lg-6">
+                                <div class="sticky-top" style="top: 20px;">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h6 class="mb-0">
+                                                <i class="fas fa-eye me-2"></i>CV Preview
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="cv-preview" class="border p-3" style="height: 600px; overflow-y: auto; background: white;">
+                                                <div class="text-center text-muted py-5">
+                                                    <i class="fas fa-file-alt fa-3x mb-3"></i>
+                                                    <p>Fill the form to see your CV preview</p>
+                                                </div>
+                                            </div>
+                                            <div class="mt-3 d-grid gap-2">
+                                                <button type="button" class="btn btn-outline-primary" id="downloadBtn" disabled>
+                                                    <i class="fas fa-download me-2"></i>Download CV
+                                                </button>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="downloadCV('pdf')">
+                                                        <i class="fas fa-file-pdf me-1"></i>PDF
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="downloadCV('docx')">
+                                                        <i class="fas fa-file-word me-1"></i>DOCX
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="downloadCV('txt')">
+                                                        <i class="fas fa-file-alt me-1"></i>TXT
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                        
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="text-naija-green mb-3">Features Coming Soon:</h6>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <ul class="list-unstyled">
+                                                    <li><i class="fas fa-check text-success me-2"></i>Nigerian Context Integration</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>NYSC Status & Local Certifications</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Industry-Specific Templates</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>ATS-Compliant Formatting</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <ul class="list-unstyled">
+                                                    <li><i class="fas fa-check text-success me-2"></i>Nigerian University Recognition</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Local Professional Bodies</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Multi-Language Support</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Multiple Export Formats</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="{{ url_for('profile') }}" class="btn btn-naija-primary me-3">
+                                <i class="fas fa-user-edit me-2"></i>Complete Profile First
+                            </a>
+                            <a href="{{ url_for('jobs') }}" class="btn btn-outline-primary">
+                                <i class="fas fa-search me-2"></i>Browse Jobs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentCVData = null;
+
+document.getElementById('cvBuilderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    generateCV();
+});
+
+// Real-time preview updates
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('input, textarea, select');
+    inputs.forEach(input => {
+        input.addEventListener('input', debounce(updatePreview, 500));
+    });
+});
+
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+function updatePreview() {
+    const formData = collectFormData();
+    if (formData.full_name && formData.professional_title) {
+        generatePreview(formData);
+    }
+}
+
+function collectFormData() {
+    return {
+        full_name: document.getElementById('full_name').value,
+        professional_title: document.getElementById('professional_title').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        location: document.getElementById('location').value,
+        linkedin_url: document.getElementById('linkedin_url').value,
+        nysc_status: document.getElementById('nysc_status').value,
+        state_of_origin: document.getElementById('state_of_origin').value,
+        languages: document.getElementById('languages').value,
+        years_experience: document.getElementById('years_experience').value,
+        career_objective: document.getElementById('career_objective').value,
+        technical_skills: document.getElementById('technical_skills').value,
+        soft_skills: document.getElementById('soft_skills').value,
+        target_industry: document.getElementById('target_industry').value
+    };
+}
+
+function generatePreview(data) {
+    const preview = document.getElementById('cv-preview');
+    
+    const cvHTML = `
+        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+            <!-- Header -->
+            <div style="text-align: center; border-bottom: 2px solid #198754; padding-bottom: 15px; margin-bottom: 20px;">
+                <h1 style="margin: 0; color: #198754; font-size: 24px; text-transform: uppercase;">${data.full_name}</h1>
+                <h2 style="margin: 5px 0; color: #666; font-size: 16px;">${data.professional_title}</h2>
+                <div style="margin-top: 10px; font-size: 14px;">
+                    <span>Email: ${data.email}</span> | 
+                    <span>Phone: ${data.phone}</span> | 
+                    <span>Location: ${data.location}</span>
+                    ${data.linkedin_url ? `| <span>LinkedIn: ${data.linkedin_url}</span>` : ''}
+                </div>
+            </div>
+
+            <!-- Professional Summary -->
+            ${data.career_objective ? `
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #198754; border-bottom: 1px solid #198754; padding-bottom: 5px; margin-bottom: 10px;">PROFESSIONAL SUMMARY</h3>
+                <p style="margin: 0; text-align: justify;">${data.career_objective}</p>
+            </div>
+            ` : ''}
+
+            <!-- Core Competencies -->
+            ${(data.technical_skills || data.soft_skills) ? `
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #198754; border-bottom: 1px solid #198754; padding-bottom: 5px; margin-bottom: 10px;">CORE COMPETENCIES</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    ${data.technical_skills ? data.technical_skills.split(',').map(skill => 
+                        `<span style="background: #f8f9fa; padding: 5px 10px; border-radius: 15px; font-size: 12px;">• ${skill.trim()}</span>`
+                    ).join('') : ''}
+                    ${data.soft_skills ? data.soft_skills.split(',').map(skill => 
+                        `<span style="background: #f8f9fa; padding: 5px 10px; border-radius: 15px; font-size: 12px;">• ${skill.trim()}</span>`
+                    ).join('') : ''}
+                </div>
+            </div>
+            ` : ''}
+
+            <!-- Professional Experience Placeholder -->
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #198754; border-bottom: 1px solid #198754; padding-bottom: 5px; margin-bottom: 10px;">PROFESSIONAL EXPERIENCE</h3>
+                <p style="font-style: italic; color: #666;">Experience details will be added from your profile or can be entered separately.</p>
+            </div>
+
+            <!-- Education Placeholder -->
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #198754; border-bottom: 1px solid #198754; padding-bottom: 5px; margin-bottom: 10px;">EDUCATION</h3>
+                <p style="font-style: italic; color: #666;">Education details will be added from your profile.</p>
+            </div>
+
+            <!-- Additional Information -->
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #198754; border-bottom: 1px solid #198754; padding-bottom: 5px; margin-bottom: 10px;">ADDITIONAL INFORMATION</h3>
+                ${data.nysc_status ? `<p><strong>NYSC Status:</strong> ${data.nysc_status}</p>` : ''}
+                ${data.languages ? `<p><strong>Languages:</strong> ${data.languages}</p>` : ''}
+                <p><strong>Nationality:</strong> Nigerian</p>
+                ${data.state_of_origin ? `<p><strong>State of Origin:</strong> ${data.state_of_origin}</p>` : ''}
+            </div>
+        </div>
+    `;
+    
+    preview.innerHTML = cvHTML;
+    document.getElementById('downloadBtn').disabled = false;
+}
+
+function generateCV() {
+    const formData = collectFormData();
+    
+    // Validate required fields
+    if (!formData.full_name || !formData.professional_title) {
+        showNotification('Please fill in your name and professional title', 'warning');
+        return;
+    }
+    
+    showNotification('Generating your Nigerian CV...', 'info');
+    
+    // Generate preview
+    generatePreview(formData);
+    currentCVData = formData;
+    
+    showNotification('CV generated successfully! You can now download it.', 'success');
+}
+
+function downloadCV(format) {
+    if (!currentCVData) {
+        showNotification('Please generate a CV first', 'warning');
+        return;
+    }
+    
+    const formData = collectFormData();
+    
+    if (format === 'txt') {
+        // Generate plain text version
+        const cvText = generatePlainTextCV(formData);
+        const file = new Blob([cvText], { type: 'text/plain' });
+        const element = document.createElement('a');
+        element.href = URL.createObjectURL(file);
+        element.download = `${formData.full_name.replace(/\s+/g, '_')}_Nigerian_CV.txt`;
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+        showNotification('CV downloaded as TXT!', 'success');
+    } else {
+        showNotification(`${format.toUpperCase()} download coming soon! TXT format is available now.`, 'info');
+    }
+}
+
+function generatePlainTextCV(data) {
+    return `
+${data.full_name.toUpperCase()}
+${data.professional_title}
+
+Email: ${data.email}
+Phone: ${data.phone}
+Location: ${data.location}
+${data.linkedin_url ? `LinkedIn: ${data.linkedin_url}` : ''}
+
+PROFESSIONAL SUMMARY
+${'='.repeat(50)}
+${data.career_objective || 'Dedicated professional seeking to contribute to Nigerian organizations with strong work ethic and commitment to excellence.'}
+
+CORE COMPETENCIES
+${'='.repeat(50)}
+Technical Skills: ${data.technical_skills || 'To be added based on your experience'}
+Soft Skills: ${data.soft_skills || 'Communication, Teamwork, Problem Solving, Leadership'}
+
+PROFESSIONAL EXPERIENCE
+${'='.repeat(50)}
+Experience details to be added from your profile.
+
+EDUCATION
+${'='.repeat(50)}
+Education details to be added from your profile.
+
+ADDITIONAL INFORMATION
+${'='.repeat(50)}
+${data.nysc_status ? `NYSC Status: ${data.nysc_status}` : ''}
+${data.languages ? `Languages: ${data.languages}` : 'Languages: English (Native)'}
+Nationality: Nigerian
+${data.state_of_origin ? `State of Origin: ${data.state_of_origin}` : ''}
+
+Generated by NaijaTalentHub - Empowering Nigerian Youth, One Career at a Time 🇳🇬
+    `.trim();
+}
+
+// Initialize preview on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const fullName = document.getElementById('full_name').value.trim();
+    if (fullName) {
+        setTimeout(updatePreview, 500);
+    }
+});
+</script>
+{% endblock %}

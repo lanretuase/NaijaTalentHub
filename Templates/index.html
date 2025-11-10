@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+
+{% block title %}NaijaTalentHub - Empowering Nigerian Youth with Career Opportunities{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Your Dream Career Starts Here
+                </h1>
+                <p class="lead mb-4">
+                    Join thousands of Nigerian youth who have found their perfect job through our AI-powered platform. 
+                    Get matched with opportunities that fit your skills, location, and career goals.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('jobs') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-search me-2"></i>Find Jobs Now
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Join Free
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-stats">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="stats-card bg-white text-dark">
+                                <h3 class="text-naija-green">{{ "{:,}".format(stats.total_jobs) }}+</h3>
+                                <p class="mb-0">Active Jobs</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stats-card bg-white text-dark">
+                                <h3 class="text-naija-green">{{ "{:,}".format(stats.total_users) }}+</h3>
+                                <p class="mb-0">Job Seekers</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stats-card bg-white text-dark">
+                                <h3 class="text-naija-green">{{ "{:,}".format(stats.total_applications) }}+</h3>
+                                <p class="mb-0">Applications</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stats-card bg-white text-dark">
+                                <h3 class="text-naija-green">{{ stats.success_rate }}%</h3>
+                                <p class="mb-0">Success Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Job Search Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <h4 class="text-center mb-4">Find Your Perfect Job</h4>
+                        <form action="{{ url_for('jobs') }}" method="GET" class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control form-control-lg" name="q" 
+                                       placeholder="Job title, keywords..." value="{{ request.args.get('q', '') }}">
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select form-select-lg" name="location">
+                                    <option value="">All Locations</option>
+                                    <option value="Lagos">Lagos</option>
+                                    <option value="Abuja">Abuja</option>
+                                    <option value="Port Harcourt">Port Harcourt</option>
+                                    <option value="Kano">Kano</option>
+                                    <option value="Ibadan">Ibadan</option>
+                                    <option value="Kaduna">Kaduna</option>
+                                    <option value="Remote">Remote</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-naija-primary btn-lg w-100">
+                                    <i class="fas fa-search me-2"></i>Search Jobs
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Jobs Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="fw-bold">Latest Job Opportunities</h2>
+                <p class="text-muted">Discover exciting career opportunities from top Nigerian companies</p>
+            </div>
+        </div>
+        
+        {% if jobs %}
+        <div class="row g-4">
+            {% for job in jobs %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card job-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">{{ job.title }}</h5>
+                            <span class="badge bg-success">{{ job.job_type or 'Full-time' }}</span>
+                        </div>
+                        <h6 class="text-naija-green mb-2">{{ job.company }}</h6>
+                        <p class="text-muted mb-2">
+                            <i class="fas fa-map-marker-alt me-1"></i>{{ job.location }}
+                        </p>
+                        {% if job.salary_min and job.salary_max %}
+                        <p class="text-muted mb-3">
+                            <i class="fas fa-money-bill-wave me-1"></i>
+                            ₦{{ "{:,}".format(job.salary_min) }} - ₦{{ "{:,}".format(job.salary_max) }}
+                        </p>
+                        {% endif %}
+                        <p class="card-text">
+                            {{ job.description[:120] }}{% if job.description|length > 120 %}...{% endif %}
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                {{ job.date_posted.strftime('%b %d, %Y') }}
+                            </small>
+                            <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-naija-primary btn-sm">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{{ url_for('jobs') }}" class="btn btn-outline-primary btn-lg">
+                View All Jobs <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center">
+            <div class="mb-4">
+                <i class="fas fa-briefcase fa-4x text-muted"></i>
+            </div>
+            <h4>No jobs available yet</h4>
+            <p class="text-muted">Check back soon for exciting opportunities!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="fw-bold">Why Choose NaijaTalentHub?</h2>
+                <p class="text-muted">Built specifically for Nigerian youth with cutting-edge technology</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-robot fa-3x text-naija-green"></i>
+                    </div>
+                    <h4>AI-Powered Matching</h4>
+                    <p class="text-muted">Our advanced algorithm matches you with jobs that perfectly fit your skills, experience, and career goals.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-file-alt fa-3x text-naija-green"></i>
+                    </div>
+                    <h4>Smart CV Builder</h4>
+                    <p class="text-muted">Create ATS-compliant CVs tailored for the Nigerian job market with our intelligent CV builder.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-graduation-cap fa-3x text-naija-green"></i>
+                    </div>
+                    <h4>Career Development</h4>
+                    <p class="text-muted">Access free courses, interview preparation, and career guidance designed for Nigerian professionals.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-network-wired fa-3x text-naija-green"></i>
+                    </div>
+                    <h4>Professional Network</h4>
+                    <p class="text-muted">Connect with industry professionals, mentors, and fellow job seekers across Nigeria.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-mobile-alt fa-3x text-naija-green"></i>
+                    </div>
+                    <h4>Mobile-First Design</h4>
+                    <p class="text-muted">Access opportunities anywhere with our responsive web platform and upcoming mobile app.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-shield-alt fa-3x text-naija-green"></i>
+                    </div>
+                    <h4>Verified Opportunities</h4>
+                    <p class="text-muted">All job postings are verified to ensure you're applying to legitimate opportunities from real companies.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Industries Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="fw-bold">Explore Opportunities by Industry</h2>
+                <p class="text-muted">Find jobs across Nigeria's fastest-growing sectors</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="{{ url_for('jobs', industry='Technology') }}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-laptop-code fa-2x text-naija-green mb-3"></i>
+                            <h6>Technology & IT</h6>
+                            <small class="text-muted">Software, Data, Cybersecurity</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="{{ url_for('jobs', industry='Banking') }}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-university fa-2x text-naija-green mb-3"></i>
+                            <h6>Banking & Finance</h6>
+                            <small class="text-muted">Banking, Fintech, Insurance</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="{{ url_for('jobs', industry='Oil & Gas') }}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-industry fa-2x text-naija-green mb-3"></i>
+                            <h6>Oil & Gas</h6>
+                            <small class="text-muted">Upstream, Downstream, Services</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="{{ url_for('jobs', industry='Healthcare') }}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-heartbeat fa-2x text-naija-green mb-3"></i>
+                            <h6>Healthcare</h6>
+                            <small class="text-muted">Medical, Pharmaceutical, Wellness</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="{{ url_for('jobs', industry='Education') }}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-chalkboard-teacher fa-2x text-naija-green mb-3"></i>
+                            <h6>Education</h6>
+                            <small class="text-muted">Teaching, EdTech, Training</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="{{ url_for('jobs', industry='Agriculture') }}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-seedling fa-2x text-naija-green mb-3"></i>
+                            <h6>Agriculture</h6>
+                            <small class="text-muted">Farming, Agribusiness, Food</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="{{ url_for('jobs', industry='Telecommunications') }}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-broadcast-tower fa-2x text-naija-green mb-3"></i>
+                            <h6>Telecommunications</h6>
+                            <small class="text-muted">Telecom, Media, Broadcasting</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="{{ url_for('jobs', industry='Government') }}" class="text-decoration-none">
+                    <div class="card text-center h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="fas fa-landmark fa-2x text-naija-green mb-3"></i>
+                            <h6>Government & NGO</h6>
+                            <small class="text-muted">Public Service, Development</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-naija-green text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-3">Ready to Start Your Career Journey?</h2>
+                <p class="lead mb-0">Join thousands of Nigerian youth who have found their dream jobs through our platform.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">
+                    <i class="fas fa-rocket me-2"></i>Get Started Free
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add any homepage-specific JavaScript here
+    $(document).ready(function() {
+        // Animate stats on scroll
+        $(window).scroll(function() {
+            $('.stats-card').each(function() {
+                if ($(this).offset().top < $(window).scrollTop() + $(window).height()) {
+                    $(this).addClass('animate__animated animate__fadeInUp');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

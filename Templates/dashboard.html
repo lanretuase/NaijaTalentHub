@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NaijaTalentHub{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-naija-green text-white">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2">Welcome back, {{ current_user.first_name }}!</h2>
+                            <p class="mb-0">Ready to take the next step in your career journey?</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="{{ url_for('jobs') }}" class="btn btn-light btn-lg">
+                                <i class="fas fa-search me-2"></i>Find Jobs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-paper-plane fa-2x text-naija-green mb-2"></i>
+                    <h4>0</h4>
+                    <p class="text-muted mb-0">Applications</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-heart fa-2x text-danger mb-2"></i>
+                    <h4>0</h4>
+                    <p class="text-muted mb-0">Saved Jobs</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-calendar-check fa-2x text-success mb-2"></i>
+                    <h4>0</h4>
+                    <p class="text-muted mb-0">Interviews</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-trophy fa-2x text-warning mb-2"></i>
+                    <h4>0</h4>
+                    <p class="text-muted mb-0">Offers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recommended Jobs -->
+        <div class="col-lg-8 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star text-warning me-2"></i>Recommended for You
+                    </h5>
+                    <a href="{{ url_for('jobs') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    <div class="text-center py-4">
+                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                        <h6>No recommendations yet</h6>
+                        <p class="text-muted">Complete your profile to get personalized job recommendations</p>
+                        <a href="{{ url_for('profile') }}" class="btn btn-naija-primary">Complete Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-lg-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt text-warning me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('cv_builder') }}" class="btn btn-outline-naija-primary">
+                            <i class="fas fa-file-alt me-2"></i>Build CV
+                        </a>
+                        <a href="{{ url_for('cover_letter') }}" class="btn btn-outline-naija-primary">
+                            <i class="fas fa-envelope me-2"></i>Cover Letter
+                        </a>
+                        <a href="{{ url_for('jobs') }}" class="btn btn-outline-naija-primary">
+                            <i class="fas fa-search me-2"></i>Search Jobs
+                        </a>
+                        <a href="{{ url_for('profile') }}" class="btn btn-outline-naija-primary">
+                            <i class="fas fa-user-edit me-2"></i>Edit Profile
+                        </a>
+                        <a href="#" class="btn btn-outline-naija-primary">
+                            <i class="fas fa-chart-line me-2"></i>View Analytics
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Completion -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0">Profile Completion</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <small>Progress</small>
+                            <small>60%</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-naija-green" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <small class="text-muted">
+                        Add your work experience and skills to improve your profile
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock text-primary me-2"></i>Recent Activity
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center py-4">
+                        <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                        <h6>No recent activity</h6>
+                        <p class="text-muted">Start applying to jobs to see your activity here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Dashboard functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Add any dashboard-specific JavaScript here
+    console.log('Dashboard loaded successfully');
+});
+</script>
+{% endblock %}

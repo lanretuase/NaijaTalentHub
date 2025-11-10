@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+
+{% block title %}Comprehensive CV Builder - NaijaTalentHub{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-alt me-2"></i>Comprehensive CV Builder
+                    </h4>
+                    <small>Create a world-class, ATS-compliant CV for the Nigerian job market</small>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Professional CV Builder</strong> - Fill in all sections to create a comprehensive CV based on top-tier Nigerian professional standards.
+                    </div>
+
+                    <form id="comprehensiveCVForm">
+                        <!-- Section 1: Personal Information -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-user me-2"></i>Personal Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="full_name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Professional Title *</label>
+                                        <input type="text" class="form-control" id="professional_title" 
+                                            placeholder="e.g., Senior Program Manager" required>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-12">
+                                        <label class="form-label">Address *</label>
+                                        <input type="text" class="form-control" id="address" 
+                                            placeholder="e.g., 123 Lagos Street, Victoria Island, Lagos" required>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Phone *</label>
+                                        <input type="tel" class="form-control" id="phone" 
+                                            placeholder="+234 801 234 5678" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" 
+                                            value="{{ current_user.email }}" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">LinkedIn URL</label>
+                                        <input type="url" class="form-control" id="linkedin" 
+                                            placeholder="linkedin.com/in/yourname">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Profile Summary -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-file-text me-2"></i>Professional Profile</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Profile Summary *</label>
+                                    <textarea class="form-control" id="profile_summary" rows="5" required
+                                        placeholder="Write a compelling 3-4 sentence summary highlighting your experience, expertise, and key achievements. Include years of experience, key skills, and quantifiable results."></textarea>
+                                    <small class="text-muted">Recommended: 80-120 words</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Core Competencies -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-star me-2"></i>Core Competencies</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Enter your key skills (comma-separated) *</label>
+                                    <textarea class="form-control" id="competencies" rows="3" required
+                                        placeholder="e.g., Program Management, Strategic Planning, Stakeholder Engagement, Budget Management, M&E, Team Leadership"></textarea>
+                                    <small class="text-muted">Enter 9-12 competencies separated by commas</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 4: Professional Experience -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Professional Experience</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Experience Details *</label>
+                                    <textarea class="form-control" id="experience" rows="10" required
+                                        placeholder="Format each job as:&#10;Job Title | Company | Location&#10;Start Date - End Date&#10;• Achievement/responsibility 1&#10;• Achievement/responsibility 2&#10;&#10;[Leave blank line between jobs]"></textarea>
+                                    <small class="text-muted">Use bullet points (•) for each responsibility/achievement</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 5: Education -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Education</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Education Details *</label>
+                                    <textarea class="form-control" id="education" rows="5" required
+                                        placeholder="Format:&#10;Degree Name&#10;Institution Name — Year | Grade&#10;&#10;[Leave blank line between entries]"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 6: Certifications -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-certificate me-2"></i>Certifications & Trainings</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Certifications</label>
+                                    <textarea class="form-control" id="certifications" rows="4"
+                                        placeholder="Format (one per line):&#10;Certification Name — Issuing Organization (Year)"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 7: Technical Skills -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-laptop-code me-2"></i>Technical Skills</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Software & Tools</label>
+                                    <input type="text" class="form-control" id="software_skills" 
+                                        placeholder="e.g., MS Office Suite, SPSS, Tableau, Salesforce">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Project Management Tools</label>
+                                    <input type="text" class="form-control" id="pm_tools" 
+                                        placeholder="e.g., MS Project, Asana, Trello, Monday.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Other Technical Skills</label>
+                                    <input type="text" class="form-control" id="other_technical" 
+                                        placeholder="e.g., Data Analysis, Database Management">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 8: Key Achievements -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-trophy me-2"></i>Key Achievements</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Achievements</label>
+                                    <textarea class="form-control" id="achievements" rows="5"
+                                        placeholder="List your key achievements (one per line):&#10;• Successfully managed 10+ development projects with combined budget of $15M&#10;• Increased program efficiency by 40% through digital systems"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 9: Professional Affiliations -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-users me-2"></i>Professional Affiliations (Optional)</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Affiliations</label>
+                                    <textarea class="form-control" id="affiliations" rows="3"
+                                        placeholder="Format (one per line):&#10;Organization Name — Role (Year/Period)"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 10: Additional Information -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Additional Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">NYSC Status</label>
+                                        <select class="form-select" id="nysc_status">
+                                            <option value="">Select status</option>
+                                            <option value="Completed">Completed</option>
+                                            <option value="In Progress">In Progress</option>
+                                            <option value="Exempted">Exempted</option>
+                                            <option value="Not Applicable">Not Applicable</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">State of Origin</label>
+                                        <input type="text" class="form-control" id="state_of_origin" 
+                                            placeholder="e.g., Lagos State">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Nationality</label>
+                                        <input type="text" class="form-control" id="nationality" value="Nigerian">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Languages</label>
+                                        <input type="text" class="form-control" id="languages" 
+                                            placeholder="e.g., English (Native), Yoruba (Fluent)">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Marital Status</label>
+                                        <select class="form-select" id="marital_status">
+                                            <option value="">Select status</option>
+                                            <option value="Single">Single</option>
+                                            <option value="Married">Married</option>
+                                            <option value="Prefer not to say">Prefer not to say</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">References</label>
+                                    <input type="text" class="form-control" id="references" 
+                                        value="Available upon request">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-file-download me-2"></i>Generate Comprehensive CV
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="alert alert-success mt-3 d-none">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <span id="successText"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('comprehensiveCVForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Parse experience
+    const experienceText = document.getElementById('experience').value;
+    const experienceBlocks = experienceText.split('\n\n').filter(b => b.trim());
+    const experiences = experienceBlocks.map(block => {
+        const lines = block.split('\n').filter(l => l.trim());
+        const header = lines[0].split('|').map(s => s.trim());
+        const responsibilities = lines.slice(1).map(l => l.trim()).filter(l => l);
+        
+        return {
+            job_title: header[0] || '',
+            company: header[1] || '',
+            location: header[2] || '',
+            start_date: lines[1] ? lines[1].split('-')[0].trim() : '',
+            end_date: lines[1] ? lines[1].split('-')[1].trim() : '',
+            responsibilities: responsibilities
+        };
+    });
+    
+    // Parse education
+    const educationText = document.getElementById('education').value;
+    const educationBlocks = educationText.split('\n\n').filter(b => b.trim());
+    const education = educationBlocks.map(block => {
+        const lines = block.split('\n').filter(l => l.trim());
+        const details = lines[1] ? lines[1].split('—').map(s => s.trim()) : [];
+        const yearGrade = details[1] ? details[1].split('|').map(s => s.trim()) : [];
+        
+        return {
+            degree: lines[0] || '',
+            institution: details[0] || '',
+            graduation_year: yearGrade[0] || '',
+            grade: yearGrade[1] || ''
+        };
+    });
+    
+    // Parse certifications
+    const certsText = document.getElementById('certifications').value;
+    const certifications = certsText.split('\n').filter(l => l.trim()).map(line => {
+        const parts = line.split('—').map(s => s.trim());
+        const orgYear = parts[1] ? parts[1].match(/(.+?)\s*\((\d{4})\)/) : null;
+        
+        return {
+            name: parts[0] || '',
+            issuing_organization: orgYear ? orgYear[1] : parts[1] || '',
+            year: orgYear ? orgYear[2] : ''
+        };
+    });
+    
+    // Parse achievements
+    const achievementsText = document.getElementById('achievements').value;
+    const achievements = achievementsText.split('\n')
+        .filter(l => l.trim())
+        .map(l => l.replace(/^[•\-]\s*/, ''));
+    
+    // Parse affiliations
+    const affiliationsText = document.getElementById('affiliations').value;
+    const affiliations = affiliationsText.split('\n').filter(l => l.trim()).map(line => {
+        const parts = line.split('—').map(s => s.trim());
+        const roleYear = parts[1] ? parts[1].match(/(.+?)\s*\((.+?)\)/) : null;
+        
+        return {
+            organization: parts[0] || '',
+            role: roleYear ? roleYear[1] : parts[1] || '',
+            year: roleYear ? roleYear[2] : ''
+        };
+    });
+    
+    // Build technical skills object
+    const technical_skills = {};
+    const software = document.getElementById('software_skills').value;
+    const pmTools = document.getElementById('pm_tools').value;
+    const otherTech = document.getElementById('other_technical').value;
+    
+    if (software) technical_skills['Software'] = software.split(',').map(s => s.trim());
+    if (pmTools) technical_skills['Project Management'] = pmTools.split(',').map(s => s.trim());
+    if (otherTech) technical_skills['Other'] = otherTech.split(',').map(s => s.trim());
+    
+    // Collect all form data
+    const cvData = {
+        personal_info: {
+            full_name: document.getElementById('full_name').value,
+            professional_title: document.getElementById('professional_title').value,
+            address: document.getElementById('address').value,
+            phone: document.getElementById('phone').value,
+            email: document.getElementById('email').value,
+            linkedin: document.getElementById('linkedin').value
+        },
+        profile_summary: document.getElementById('profile_summary').value,
+        core_competencies: document.getElementById('competencies').value.split(',').map(s => s.trim()),
+        experience: experiences,
+        education: education,
+        certifications: certifications,
+        technical_skills: technical_skills,
+        achievements: achievements,
+        affiliations: affiliations,
+        additional_info: {
+            nysc_status: document.getElementById('nysc_status').value,
+            state_of_origin: document.getElementById('state_of_origin').value,
+            languages: document.getElementById('languages').value,
+            nationality: document.getElementById('nationality').value,
+            marital_status: document.getElementById('marital_status').value,
+            references: document.getElementById('references').value
+        }
+    };
+    
+    try {
+        const response = await fetch('/api/generate_comprehensive_cv', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(cvData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            document.getElementById('successText').textContent = 
+                `CV generated successfully! File: ${result.filename}`;
+            document.getElementById('successMessage').classList.remove('d-none');
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Failed to generate CV: ' + error.message);
+    }
+});
+</script>
+{% endblock %}

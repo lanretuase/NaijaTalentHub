@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block title %}Nigerian Resume Builder - ATS CV Reviewer{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-flag"></i> Nigerian Resume Builder
+                    </h3>
+                    <p class="mb-0 mt-2">Create ATS-optimized resumes tailored for Nigerian HR systems</p>
+                </div>
+                
+                <div class="card-body">
+                    <!-- Nigerian Resume Features -->
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <div class="alert alert-info">
+                                <h5><i class="fas fa-info-circle"></i> Nigerian Resume Features</h5>
+                                <ul class="mb-0">
+                                    <li><strong>NYSC Information:</strong> Mandatory section for Nigerian graduates</li>
+                                    <li><strong>Personal Details:</strong> Nationality, address, and contact information</li>
+                                    <li><strong>Local Languages:</strong> English, Yoruba, Igbo, Hausa proficiency</li>
+                                    <li><strong>Professional Memberships:</strong> ICAN, CIPM, NSE, NBA, etc.</li>
+                                    <li><strong>ATS Optimization:</strong> Optimized for Jobberman, MyJobMag, and corporate systems</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resume Generation Form -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <form id="nigerianResumeForm">
+                                <!-- Job Information (Optional) -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5><i class="fas fa-briefcase"></i> Job Information (Optional - for tailoring)</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="jobTitle">Job Title</label>
+                                                    <input type="text" class="form-control" id="jobTitle" 
+                                                           placeholder="e.g., Programme Manager">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="companyName">Company Name</label>
+                                                    <input type="text" class="form-control" id="companyName" 
+                                                           placeholder="e.g., Sightsavers">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="jobDescription">Job Description</label>
+                                            <textarea class="form-control" id="jobDescription" rows="4" 
+                                                      placeholder="Paste the job description here for better tailoring..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Resume Type Selection -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5><i class="fas fa-palette"></i> Resume Type</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="resumeType" 
+                                                           id="professional" value="professional" checked>
+                                                    <label class="form-check-label" for="professional">
+                                                        <strong>Professional</strong><br>
+                                                        <small class="text-muted">Standard corporate format</small>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="resumeType" 
+                                                           id="executive" value="executive">
+                                                    <label class="form-check-label" for="executive">
+                                                        <strong>Executive</strong><br>
+                                                        <small class="text-muted">Senior leadership roles</small>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="resumeType" 
+                                                           id="entryLevel" value="entry_level">
+                                                    <label class="form-check-label" for="entryLevel">
+                                                        <strong>Entry Level</strong><br>
+                                                        <small class="text-muted">Fresh graduates/NYSC</small>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="resumeType" 
+                                                           id="government" value="government">
+                                                    <label class="form-check-label" for="government">
+                                                        <strong>Government</strong><br>
+                                                        <small class="text-muted">Civil service positions</small>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Generate Button -->
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-success btn-lg" onclick="generateNigerianResume()">
+                                        <i class="fas fa-file-alt"></i> Generate Nigerian Resume
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Resume Preview/Results -->
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-chart-line"></i> Resume Analysis</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="resumeAnalysis" style="display: none;">
+                                        <!-- ATS Score -->
+                                        <div class="mb-3">
+                                            <label class="form-label">ATS Optimization Score</label>
+                                            <div class="progress mb-2">
+                                                <div id="atsScoreBar" class="progress-bar bg-success" role="progressbar" 
+                                                     style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                                    <span id="atsScoreText">0%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Nigerian Compliance Score -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Nigerian Compliance Score</label>
+                                            <div class="progress mb-2">
+                                                <div id="complianceScoreBar" class="progress-bar bg-info" role="progressbar" 
+                                                     style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                                    <span id="complianceScoreText">0%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Download Button -->
+                                        <div class="mb-3">
+                                            <a id="downloadBtn" href="#" class="btn btn-primary btn-block" style="display: none;">
+                                                <i class="fas fa-download"></i> Download Resume
+                                            </a>
+                                        </div>
+
+                                        <!-- Recommendations -->
+                                        <div id="recommendations">
+                                            <h6><i class="fas fa-lightbulb"></i> Recommendations</h6>
+                                            <ul id="recommendationsList" class="list-unstyled">
+                                                <!-- Recommendations will be populated here -->
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- Loading State -->
+                                    <div id="loadingState" style="display: none;">
+                                        <div class="text-center">
+                                            <div class="spinner-border text-success" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <p class="mt-2">Generating your Nigerian resume...</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Initial State -->
+                                    <div id="initialState">
+                                        <div class="text-center text-muted">
+                                            <i class="fas fa-file-alt fa-3x mb-3"></i>
+                                            <p>Fill out the form and click "Generate Nigerian Resume" to create your ATS-optimized resume.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nigerian HR Systems Info -->
+                            <div class="card mt-3">
+                                <div class="card-header">
+                                    <h6><i class="fas fa-info"></i> Nigerian HR Systems</h6>
+                                </div>
+                                <div class="card-body">
+                                    <small class="text-muted">
+                                        <strong>Optimized for:</strong><br>
+                                        • Jobberman ATS<br>
+                                        • MyJobMag Systems<br>
+                                        • Corporate ATS (Banks, Oil companies)<br>
+                                        • Government Portals<br>
+                                        • International Companies (Workday, SAP)
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function generateNigerianResume() {
+    // Get form data
+    const jobTitle = document.getElementById('jobTitle').value;
+    const companyName = document.getElementById('companyName').value;
+    const jobDescription = document.getElementById('jobDescription').value;
+    const resumeType = document.querySelector('input[name="resumeType"]:checked').value;
+
+    // Show loading state
+    document.getElementById('initialState').style.display = 'none';
+    document.getElementById('resumeAnalysis').style.display = 'none';
+    document.getElementById('loadingState').style.display = 'block';
+
+    // Prepare request data
+    const requestData = {
+        job_title: jobTitle,
+        company_name: companyName,
+        job_description: jobDescription,
+        resume_type: resumeType
+    };
+
+    // Make API request
+    fetch('/api/generate_nigerian_resume', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Hide loading state
+        document.getElementById('loadingState').style.display = 'none';
+
+        if (data.success) {
+            // Show analysis results
+            document.getElementById('resumeAnalysis').style.display = 'block';
+            
+            // Update ATS score
+            const atsScore = data.ats_score;
+            document.getElementById('atsScoreBar').style.width = atsScore + '%';
+            document.getElementById('atsScoreBar').setAttribute('aria-valuenow', atsScore);
+            document.getElementById('atsScoreText').textContent = atsScore + '%';
+            
+            // Update compliance score
+            const complianceScore = data.compliance_score;
+            document.getElementById('complianceScoreBar').style.width = complianceScore + '%';
+            document.getElementById('complianceScoreBar').setAttribute('aria-valuenow', complianceScore);
+            document.getElementById('complianceScoreText').textContent = complianceScore + '%';
+            
+            // Set download link
+            const downloadBtn = document.getElementById('downloadBtn');
+            downloadBtn.href = '/download/' + data.resume_path.split('/').pop();
+            downloadBtn.style.display = 'block';
+            
+            // Update recommendations
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = '';
+            data.recommendations.forEach(recommendation => {
+                const li = document.createElement('li');
+                li.innerHTML = '<i class="fas fa-check-circle text-success"></i> ' + recommendation;
+                li.className = 'mb-2';
+                recommendationsList.appendChild(li);
+            });
+            
+            // Show success notification
+            showNotification('Nigerian resume generated successfully!', 'success');
+        } else {
+            // Show error
+            document.getElementById('initialState').style.display = 'block';
+            showNotification('Error: ' + data.error, 'error');
+        }
+    })
+    .catch(error => {
+        // Hide loading state and show error
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('initialState').style.display = 'block';
+        showNotification('Error generating resume: ' + error.message, 'error');
+    });
+}
+
+function showNotification(message, type) {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show`;
+    notification.innerHTML = `
+        ${message}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    `;
+    
+    // Insert at top of container
+    const container = document.querySelector('.container-fluid');
+    container.insertBefore(notification, container.firstChild);
+    
+    // Auto-dismiss after 5 seconds
+    setTimeout(() => {
+        notification.remove();
+    }, 5000);
+}
+
+// Initialize tooltips
+$(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip();
+});
+</script>
+{% endblock %}

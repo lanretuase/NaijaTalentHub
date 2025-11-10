@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}Jobs - NaijaTalentHub{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Search Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="text-naija-green mb-3">Find Your Dream Job</h3>
+                    <form id="jobSearchForm" class="row g-3">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" id="keywords" placeholder="Job title, keywords...">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="location">
+                                <option value="">All Locations</option>
+                                <option value="Lagos">Lagos</option>
+                                <option value="Abuja">Abuja</option>
+                                <option value="Port Harcourt">Port Harcourt</option>
+                                <option value="Kano">Kano</option>
+                                <option value="Ibadan">Ibadan</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="industry">
+                                <option value="">All Industries</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Banking">Banking & Finance</option>
+                                <option value="Oil & Gas">Oil & Gas</option>
+                                <option value="Telecommunications">Telecommunications</option>
+                                <option value="Healthcare">Healthcare</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-naija-primary w-100">
+                                <i class="fas fa-search me-2"></i>Search
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Results -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5>Latest Opportunities</h5>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="sortBy" id="newest" checked>
+                    <label class="btn btn-outline-secondary btn-sm" for="newest">Newest</label>
+                    
+                    <input type="radio" class="btn-check" name="sortBy" id="relevant">
+                    <label class="btn btn-outline-secondary btn-sm" for="relevant">Most Relevant</label>
+                </div>
+            </div>
+
+            <!-- Sample Job Listings -->
+            <div class="job-listings">
+                <!-- Job 1 -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5 class="card-title mb-2">Software Developer</h5>
+                                <h6 class="text-naija-green mb-2">TechCorp Nigeria</h6>
+                                <p class="card-text text-muted mb-2">
+                                    We are looking for a skilled software developer to join our growing team...
+                                </p>
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    <span class="badge bg-light text-dark">Python</span>
+                                    <span class="badge bg-light text-dark">Django</span>
+                                    <span class="badge bg-light text-dark">JavaScript</span>
+                                </div>
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>Lagos
+                                    <span class="ms-3"><i class="fas fa-clock me-1"></i>2 days ago</span>
+                                    <span class="ms-3"><i class="fas fa-money-bill-wave me-1"></i>₦300,000 - ₦500,000</span>
+                                </small>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="mb-2">
+                                    <span class="badge bg-success">95% Match</span>
+                                </div>
+                                <div class="d-flex flex-column gap-2">
+                                    <button class="btn btn-naija-primary btn-sm">
+                                        <i class="fas fa-paper-plane me-1"></i>Apply Now
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-heart me-1"></i>Save
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5 class="card-title mb-2">Data Analyst</h5>
+                                <h6 class="text-naija-green mb-2">Nigerian Bank Ltd</h6>
+                                <p class="card-text text-muted mb-2">
+                                    Analyze business data to drive decision-making and strategic planning...
+                                </p>
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    <span class="badge bg-light text-dark">SQL</span>
+                                    <span class="badge bg-light text-dark">Python</span>
+                                    <span class="badge bg-light text-dark">Excel</span>
+                                </div>
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>Abuja
+                                    <span class="ms-3"><i class="fas fa-clock me-1"></i>3 days ago</span>
+                                    <span class="ms-3"><i class="fas fa-money-bill-wave me-1"></i>₦250,000 - ₦400,000</span>
+                                </small>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="mb-2">
+                                    <span class="badge bg-warning">85% Match</span>
+                                </div>
+                                <div class="d-flex flex-column gap-2">
+                                    <button class="btn btn-naija-primary btn-sm">
+                                        <i class="fas fa-paper-plane me-1"></i>Apply Now
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-heart me-1"></i>Save
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5 class="card-title mb-2">Project Manager</h5>
+                                <h6 class="text-naija-green mb-2">Oil Services Company</h6>
+                                <p class="card-text text-muted mb-2">
+                                    Lead oil and gas projects from conception to completion...
+                                </p>
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    <span class="badge bg-light text-dark">PMP</span>
+                                    <span class="badge bg-light text-dark">Project Management</span>
+                                    <span class="badge bg-light text-dark">Oil & Gas</span>
+                                </div>
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>Port Harcourt
+                                    <span class="ms-3"><i class="fas fa-clock me-1"></i>1 week ago</span>
+                                    <span class="ms-3"><i class="fas fa-money-bill-wave me-1"></i>₦800,000 - ₦1,200,000</span>
+                                </small>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="mb-2">
+                                    <span class="badge bg-info">75% Match</span>
+                                </div>
+                                <div class="d-flex flex-column gap-2">
+                                    <button class="btn btn-naija-primary btn-sm">
+                                        <i class="fas fa-paper-plane me-1"></i>Apply Now
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-heart me-1"></i>Save
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Job search pagination">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Job Alerts -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-bell text-warning me-2"></i>Job Alerts
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Get notified when new jobs match your criteria</p>
+                    <button class="btn btn-naija-primary btn-sm w-100">
+                        <i class="fas fa-plus me-2"></i>Create Alert
+                    </button>
+                </div>
+            </div>
+
+            <!-- Career Tips -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>Career Tips
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="card-title">Optimize Your Profile</h6>
+                        <p class="card-text small">Complete your profile to get better job matches</p>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="card-title">Nigerian CV Tips</h6>
+                        <p class="card-text small">Include your NYSC status and local certifications</p>
+                    </div>
+                    <div>
+                        <h6 class="card-title">Interview Preparation</h6>
+                        <p class="card-text small">Research Nigerian company culture and values</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('jobSearchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const keywords = document.getElementById('keywords').value;
+    const location = document.getElementById('location').value;
+    const industry = document.getElementById('industry').value;
+    
+    // Implement job search functionality
+    console.log('Searching for jobs:', { keywords, location, industry });
+    
+    // Show loading state
+    showNotification('Searching for jobs...', 'info');
+    
+    // Simulate search (replace with actual API call)
+    setTimeout(() => {
+        showNotification('Search completed!', 'success');
+    }, 1000);
+});
+</script>
+{% endblock %}

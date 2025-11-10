@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - NaijaTalentHub{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-edit text-naija-green me-2"></i>Edit Profile
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="profileForm">
+                        <!-- Personal Information -->
+                        <h6 class="text-naija-green mb-3">Personal Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="first_name" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="first_name" value="{{ current_user.first_name }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="last_name" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="last_name" value="{{ current_user.last_name }}">
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" value="{{ current_user.email }}" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" value="{{ current_user.phone or '' }}">
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="location" class="form-label">Current Location</label>
+                                <select class="form-select" id="location">
+                                    <option value="">Select location</option>
+                                    <option value="Lagos" {% if current_user.location == 'Lagos' %}selected{% endif %}>Lagos</option>
+                                    <option value="Abuja" {% if current_user.location == 'Abuja' %}selected{% endif %}>Abuja</option>
+                                    <option value="Port Harcourt" {% if current_user.location == 'Port Harcourt' %}selected{% endif %}>Port Harcourt</option>
+                                    <option value="Kano" {% if current_user.location == 'Kano' %}selected{% endif %}>Kano</option>
+                                    <option value="Ibadan" {% if current_user.location == 'Ibadan' %}selected{% endif %}>Ibadan</option>
+                                    <option value="Other" {% if current_user.location == 'Other' %}selected{% endif %}>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="state_of_origin" class="form-label">State of Origin</label>
+                                <select class="form-select" id="state_of_origin">
+                                    <option value="">Select state</option>
+                                    <option value="Lagos">Lagos</option>
+                                    <option value="Ogun">Ogun</option>
+                                    <option value="Oyo">Oyo</option>
+                                    <option value="Osun">Osun</option>
+                                    <option value="Ondo">Ondo</option>
+                                    <option value="Ekiti">Ekiti</option>
+                                    <option value="FCT">FCT Abuja</option>
+                                    <option value="Kano">Kano</option>
+                                    <option value="Kaduna">Kaduna</option>
+                                    <option value="Rivers">Rivers</option>
+                                    <option value="Delta">Delta</option>
+                                    <option value="Edo">Edo</option>
+                                    <option value="Anambra">Anambra</option>
+                                    <option value="Enugu">Enugu</option>
+                                    <option value="Imo">Imo</option>
+                                    <option value="Abia">Abia</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Professional Information -->
+                        <h6 class="text-naija-green mb-3">Professional Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="professional_title" class="form-label">Professional Title</label>
+                                <input type="text" class="form-control" id="professional_title" placeholder="e.g. Software Developer">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="years_experience" class="form-label">Years of Experience</label>
+                                <select class="form-select" id="years_experience">
+                                    <option value="">Select experience</option>
+                                    <option value="0">Fresh Graduate</option>
+                                    <option value="1">1 year</option>
+                                    <option value="2">2 years</option>
+                                    <option value="3">3 years</option>
+                                    <option value="4">4 years</option>
+                                    <option value="5">5+ years</option>
+                                    <option value="10">10+ years</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="career_objective" class="form-label">Career Objective</label>
+                            <textarea class="form-control" id="career_objective" rows="3" placeholder="Brief description of your career goals..."></textarea>
+                        </div>
+
+                        <!-- Nigerian Specific -->
+                        <h6 class="text-naija-green mb-3">Nigerian Context</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="nysc_status" class="form-label">NYSC Status</label>
+                                <select class="form-select" id="nysc_status">
+                                    <option value="">Select status</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Exempted">Exempted</option>
+                                    <option value="Not Applicable">Not Applicable</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="languages" class="form-label">Languages</label>
+                                <input type="text" class="form-control" id="languages" placeholder="e.g. English, Yoruba, Hausa">
+                            </div>
+                        </div>
+
+                        <!-- Skills -->
+                        <h6 class="text-naija-green mb-3">Skills</h6>
+                        <div class="mb-3">
+                            <label for="technical_skills" class="form-label">Technical Skills</label>
+                            <input type="text" class="form-control" id="technical_skills" placeholder="e.g. Python, JavaScript, SQL, Project Management">
+                            <small class="text-muted">Separate skills with commas</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="soft_skills" class="form-label">Soft Skills</label>
+                            <input type="text" class="form-control" id="soft_skills" placeholder="e.g. Leadership, Communication, Problem Solving">
+                            <small class="text-muted">Separate skills with commas</small>
+                        </div>
+
+                        <!-- Save Button -->
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-naija-primary">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Sidebar -->
+        <div class="col-lg-4">
+            <!-- Profile Completion -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Profile Completion</h6>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <div class="position-relative d-inline-block">
+                            <svg width="80" height="80" viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="60, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="position-absolute top-50 start-50 translate-middle">
+                                <span class="h4 text-naija-green">60%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="small">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>✓ Basic Info</span>
+                            <span class="text-success">Complete</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>○ Work Experience</span>
+                            <span class="text-muted">Pending</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>○ Education</span>
+                            <span class="text-muted">Pending</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>○ Skills</span>
+                            <span class="text-muted">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('cv_builder') }}" class="btn btn-outline-naija-primary btn-sm">
+                            <i class="fas fa-file-alt me-2"></i>Generate CV
+                        </a>
+                        <a href="{{ url_for('cover_letter') }}" class="btn btn-outline-naija-primary btn-sm">
+                            <i class="fas fa-envelope me-2"></i>Cover Letter
+                        </a>
+                        <a href="{{ url_for('jobs') }}" class="btn btn-outline-naija-primary btn-sm">
+                            <i class="fas fa-search me-2"></i>Browse Jobs
+                        </a>
+                        <button class="btn btn-outline-naija-primary btn-sm">
+                            <i class="fas fa-upload me-2"></i>Upload Resume
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.circular-chart {
+    display: block;
+    margin: 10px auto;
+    max-width: 80%;
+    max-height: 250px;
+}
+
+.circle-bg {
+    fill: none;
+    stroke: #eee;
+    stroke-width: 3.8;
+}
+
+.circle {
+    fill: none;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    animation: progress 1s ease-out forwards;
+    stroke: #198754;
+}
+
+@keyframes progress {
+    0% {
+        stroke-dasharray: 0 100;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('profileForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        first_name: document.getElementById('first_name').value,
+        last_name: document.getElementById('last_name').value,
+        phone: document.getElementById('phone').value,
+        location: document.getElementById('location').value,
+        state_of_origin: document.getElementById('state_of_origin').value,
+        professional_title: document.getElementById('professional_title').value,
+        years_experience: document.getElementById('years_experience').value,
+        career_objective: document.getElementById('career_objective').value,
+        nysc_status: document.getElementById('nysc_status').value,
+        languages: document.getElementById('languages').value,
+        technical_skills: document.getElementById('technical_skills').value,
+        soft_skills: document.getElementById('soft_skills').value
+    };
+    
+    fetch('/profile', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showNotification('Profile updated successfully!', 'success');
+        } else {
+            showNotification(data.error || 'Failed to update profile', 'danger');
+        }
+    })
+    .catch(error => {
+        showNotification('Failed to update profile. Please try again.', 'danger');
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,410 @@
+{% extends "base.html" %}
+
+{% block title %}Cover Letter Writer - NaijaTalentHub{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-envelope text-naija-green me-2"></i>Nigerian Cover Letter Writer
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-6">
+                    <form id="coverLetterForm">
+                        <div class="mb-3">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" class="form-control" id="company_name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" class="form-control" id="job_title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="applicant_name" value="{{ current_user.first_name }} {{ current_user.last_name }}">
+                        </div>
+                        
+                        <!-- AI Enhancement Section -->
+                        <div class="card mb-3 border-success">
+                            <div class="card-header bg-success text-white">
+                                <h6 class="mb-0"><i class="fas fa-robot me-2"></i>AI-Powered Enhancement</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Job Description <span class="text-success">(Paste full job posting)</span></label>
+                                    <textarea class="form-control" id="job_description" rows="4" placeholder="Paste the complete job description here for AI analysis..."></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Your Resume/Experience <span class="text-success">(For AI matching)</span></label>
+                                    <textarea class="form-control" id="resume_text" rows="4" placeholder="Paste your resume or describe your relevant experience..."></textarea>
+                                </div>
+                                <button type="button" class="btn btn-success btn-sm" onclick="analyzeJobMatch()">
+                                    <i class="fas fa-search me-2"></i>Analyze Job Match
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Match Analysis Results -->
+                        <div id="matchAnalysis" class="card mb-3 d-none">
+                            <div class="card-header">
+                                <h6 class="mb-0"><i class="fas fa-chart-line me-2"></i>AI Match Analysis</h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="matchResults"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Suggestions -->
+                        <div id="aiSuggestions" class="card mb-3 d-none">
+                            <div class="card-header">
+                                <h6 class="mb-0"><i class="fas fa-lightbulb me-2"></i>AI Recommendations</h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="suggestionsList"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Why interested in this role? <span class="text-muted">(Optional - AI will enhance)</span></label>
+                            <textarea class="form-control" id="interest_reason" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Additional Experience <span class="text-muted">(Optional - AI will enhance)</span></label>
+                            <textarea class="form-control" id="relevant_experience" rows="2"></textarea>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-success" onclick="generateAICoverLetter()">
+                                <i class="fas fa-robot me-2"></i>Generate AI-Enhanced Cover Letter
+                            </button>
+                            <button type="submit" class="btn btn-naija-primary">
+                                <i class="fas fa-magic me-2"></i>Generate Basic Cover Letter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">Preview</div>
+                        <div class="card-body">
+                            <div id="letter-preview" style="height: 400px; overflow-y: auto;">
+                                <p class="text-muted">Fill form to see preview</p>
+                            </div>
+                            <button class="btn btn-outline-primary" onclick="downloadLetter()">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('coverLetterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    generateLetter();
+});
+
+// AI-Enhanced Functions
+function analyzeJobMatch() {
+    const jobDescription = document.getElementById('job_description').value;
+    const resumeText = document.getElementById('resume_text').value;
+    
+    if (!jobDescription || !resumeText) {
+        showNotification('Please provide both job description and resume text for analysis', 'warning');
+        return;
+    }
+    
+    showNotification('Analyzing job match with AI...', 'info');
+    
+    fetch('/api/analyze_job_resume_match', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            job_description: jobDescription,
+            resume_text: resumeText
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            displayMatchAnalysis(data.match_analysis);
+            getSuggestions(jobDescription);
+        } else {
+            showNotification('Error analyzing job match: ' + data.error, 'error');
+        }
+    })
+    .catch(error => {
+        showNotification('Error analyzing job match: ' + error.message, 'error');
+    });
+}
+
+function displayMatchAnalysis(analysis) {
+    const matchDiv = document.getElementById('matchAnalysis');
+    const resultsDiv = document.getElementById('matchResults');
+    
+    const matchScore = Math.round(analysis.overall_match_score * 100);
+    const keywordMatch = Math.round(analysis.keyword_match * 100);
+    const skillsMatch = Math.round(analysis.skills_match.score * 100);
+    
+    let scoreColor = 'success';
+    if (matchScore < 60) scoreColor = 'danger';
+    else if (matchScore < 80) scoreColor = 'warning';
+    
+    resultsDiv.innerHTML = `
+        <div class="row">
+            <div class="col-md-6">
+                <div class="text-center mb-3">
+                    <div class="display-6 text-${scoreColor}">${matchScore}%</div>
+                    <small class="text-muted">Overall Match Score</small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-2">
+                    <small>Keyword Match: <span class="badge bg-primary">${keywordMatch}%</span></small>
+                </div>
+                <div class="mb-2">
+                    <small>Skills Match: <span class="badge bg-info">${skillsMatch}%</span></small>
+                </div>
+                <div class="mb-2">
+                    <small>Experience Relevance: <span class="badge bg-secondary">${Math.round(analysis.experience_relevance * 100)}%</span></small>
+                </div>
+            </div>
+        </div>
+        
+        ${analysis.matched_keywords.length > 0 ? `
+        <div class="mt-3">
+            <h6>Matched Keywords:</h6>
+            <div class="d-flex flex-wrap gap-1">
+                ${analysis.matched_keywords.slice(0, 10).map(keyword => 
+                    `<span class="badge bg-success">${keyword}</span>`
+                ).join('')}
+            </div>
+        </div>
+        ` : ''}
+        
+        ${analysis.missing_keywords.length > 0 ? `
+        <div class="mt-3">
+            <h6>Missing Keywords to Include:</h6>
+            <div class="d-flex flex-wrap gap-1">
+                ${analysis.missing_keywords.slice(0, 8).map(keyword => 
+                    `<span class="badge bg-warning">${keyword}</span>`
+                ).join('')}
+            </div>
+        </div>
+        ` : ''}
+    `;
+    
+    matchDiv.classList.remove('d-none');
+}
+
+function getSuggestions(jobDescription) {
+    fetch('/api/get_cover_letter_suggestions', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            job_description: jobDescription
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            displaySuggestions(data);
+        }
+    })
+    .catch(error => {
+        console.error('Error getting suggestions:', error);
+    });
+}
+
+function displaySuggestions(data) {
+    const suggestionsDiv = document.getElementById('aiSuggestions');
+    const listDiv = document.getElementById('suggestionsList');
+    
+    listDiv.innerHTML = `
+        <div class="mb-3">
+            <h6>ATS Keywords to Include:</h6>
+            <div class="d-flex flex-wrap gap-1 mb-2">
+                ${data.ats_keywords.slice(0, 10).map(keyword => 
+                    `<span class="badge bg-primary">${keyword}</span>`
+                ).join('')}
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <h6>Writing Recommendations:</h6>
+            <ul class="list-unstyled">
+                ${data.recommendations.map(rec => 
+                    `<li><i class="fas fa-check-circle text-success me-2"></i>${rec}</li>`
+                ).join('')}
+            </ul>
+        </div>
+        
+        <div class="mb-3">
+            <h6>Suggested Structure:</h6>
+            <div class="small">
+                <div><strong>Opening:</strong> ${data.suggested_structure.opening}</div>
+                <div><strong>Middle:</strong> ${data.suggested_structure.middle}</div>
+                <div><strong>Closing:</strong> ${data.suggested_structure.closing}</div>
+            </div>
+        </div>
+    `;
+    
+    suggestionsDiv.classList.remove('d-none');
+}
+
+function generateAICoverLetter() {
+    const jobDescription = document.getElementById('job_description').value;
+    const resumeText = document.getElementById('resume_text').value;
+    const companyName = document.getElementById('company_name').value;
+    const jobTitle = document.getElementById('job_title').value;
+    
+    if (!jobDescription) {
+        showNotification('Please provide a job description for AI enhancement', 'warning');
+        return;
+    }
+    
+    showNotification('Generating AI-enhanced cover letter...', 'info');
+    
+    fetch('/api/generate_ai_cover_letter', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            job_description: jobDescription,
+            resume_text: resumeText,
+            company_name: companyName,
+            job_title: jobTitle
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            displayAICoverLetter(data.cover_letter, data.optimization_score);
+            showNotification('AI-enhanced cover letter generated successfully!', 'success');
+        } else {
+            showNotification('Error generating AI cover letter: ' + data.error, 'error');
+        }
+    })
+    .catch(error => {
+        showNotification('Error generating AI cover letter: ' + error.message, 'error');
+    });
+}
+
+function displayAICoverLetter(coverLetter, optimizationScore) {
+    const preview = document.getElementById('letter-preview');
+    const date = new Date().toLocaleDateString();
+    const name = document.getElementById('applicant_name').value;
+    const company = document.getElementById('company_name').value;
+    const jobTitle = document.getElementById('job_title').value;
+    
+    preview.innerHTML = `
+        <div style="font-family: Times, serif; line-height: 1.6;">
+            <!-- Optimization Score -->
+            <div class="alert alert-info mb-3" style="font-family: Arial, sans-serif; font-size: 12px;">
+                <strong>AI Optimization Score:</strong>
+                <div class="d-flex justify-content-between">
+                    <span>Overall Quality: ${Math.round(optimizationScore.overall_quality)}%</span>
+                    <span>ATS Ready: ${Math.round(optimizationScore.ats_readiness)}%</span>
+                </div>
+            </div>
+            
+            <!-- Letter Content -->
+            <div style="text-align: right; margin-bottom: 20px;">
+                <strong>${name}</strong><br>
+                ${date}
+            </div>
+            <div style="margin-bottom: 20px;">
+                <strong>The Hiring Manager</strong><br>
+                ${company}
+            </div>
+            <p><strong>Subject: Application for ${jobTitle} Position</strong></p>
+            <p>Dear Hiring Manager,</p>
+            <p>${coverLetter.opening}</p>
+            <p>${coverLetter.middle}</p>
+            <p>${coverLetter.closing}</p>
+            <p>${coverLetter.call_to_action}</p>
+            <p>Yours sincerely,<br><br><strong>${name}</strong></p>
+        </div>
+    `;
+}
+
+// Basic cover letter generation (existing function)
+function generateLetter() {
+    const data = {
+        company: document.getElementById('company_name').value,
+        job: document.getElementById('job_title').value,
+        name: document.getElementById('applicant_name').value,
+        interest: document.getElementById('interest_reason').value,
+        experience: document.getElementById('relevant_experience').value
+    };
+    
+    const preview = document.getElementById('letter-preview');
+    const date = new Date().toLocaleDateString();
+    
+    preview.innerHTML = `
+        <div style="font-family: Times, serif; line-height: 1.6;">
+            <div style="text-align: right; margin-bottom: 20px;">
+                <strong>${data.name}</strong><br>
+                ${date}
+            </div>
+            <div style="margin-bottom: 20px;">
+                <strong>The Hiring Manager</strong><br>
+                ${data.company}
+            </div>
+            <p><strong>Subject: Application for ${data.job} Position</strong></p>
+            <p>Dear Sir/Madam,</p>
+            <p>I am writing to express my interest in the ${data.job} position at ${data.company}. ${data.interest}</p>
+            <p>${data.experience}</p>
+            <p>As a Nigerian professional, I am committed to contributing to your organization's success.</p>
+            <p>Thank you for considering my application.</p>
+            <p>Yours sincerely,<br><br><strong>${data.name}</strong></p>
+        </div>
+    `;
+    
+    showNotification('Basic cover letter generated!', 'success');
+}
+
+function downloadLetter() {
+    const content = document.getElementById('letter-preview').innerText;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'cover_letter.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// Notification function
+function showNotification(message, type) {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+    notification.style.cssText = 'top: 20px; right: 20px; z-index: 1050; max-width: 300px;';
+    notification.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
+    }, 5000);
+}
+</script>
+{% endblock %}
